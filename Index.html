@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>দশম শ্রেণি · ইতিহাস · প্রথম অধ্যায় কুইজ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(145deg, #0e1a2b 0%, #1b2f44 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            margin: 0;
+        }
+        .stage { width: 100%; max-width: 780px; margin: 0 auto; }
+        .brandbar {
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            color: rgba(255, 215, 150, 0.7); font-size: 12px; font-weight: 600;
+            letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px;
+        }
+        .brandbar .dash { width: 28px; height: 1px; background: linear-gradient(90deg, transparent, #d4a373); }
+        .brandbar .dash.right { background: linear-gradient(90deg, #d4a373, transparent); }
+        .card {
+            background: #fcf7f0; border-radius: 28px;
+            box-shadow: 0 24px 48px -16px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,163,115,0.3);
+            position: relative; overflow: hidden; animation: rise 0.5s cubic-bezier(0.2,0.9,0.3,1.1);
+        }
+        .card::before { content: ''; position: absolute; top:0; left:0; right:0; height:5px; background: linear-gradient(90deg, #8b2f3c, #d4a373, #2d4a5e); }
+        @keyframes rise { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+        
+        /* === LOGIN SCREEN === */
+        .login { padding: 50px 36px 40px; text-align: center; }
+        .login .emblem {
+            width: 72px; height: 72px; background: radial-gradient(circle at 30% 30%, #d4a373, #a67c52);
+            border-radius: 50%; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 20px -6px rgba(166,124,82,0.6);
+        }
+        .login .emblem svg { width: 36px; height: 36px; fill: #2d1f14; }
+        .login h1 { font-family: 'Baloo Da 2', sans-serif; font-size: 26px; color: #1d2c3a; margin: 0 0 4px; }
+        .login .sub { font-weight: 600; color: #8b2f3c; font-size: 14px; margin: 0 0 22px; letter-spacing: 0.02em; }
+        .login .field { text-align: left; margin-bottom: 14px; }
+        .login .field label { display: block; font-weight: 600; font-size: 13px; color: #1d2c3a; margin-bottom: 5px; }
+        .login .field input {
+            width: 100%; padding: 12px 16px; border-radius: 12px; border: 1.5px solid rgba(29,44,58,0.15);
+            font-family: 'Hind Siliguri', sans-serif; font-size: 15px; background: #fff;
+            transition: 0.2s; outline: none;
+        }
+        .login .field input:focus { border-color: #8b2f3c; box-shadow: 0 0 0 4px rgba(139,47,60,0.08); }
+        .login .btn-primary {
+            width: 100%; padding: 14px; border: none; border-radius: 14px;
+            background: linear-gradient(180deg, #d4a373, #b8895a); color: #1d2c3a;
+            font-family: 'Hind Siliguri', sans-serif; font-weight: 700; font-size: 16px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            cursor: pointer; box-shadow: 0 10px 24px -10px rgba(184,137,90,0.6);
+            transition: transform 0.15s, box-shadow 0.15s;
+            margin-top: 4px;
+        }
+        .login .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.04); }
+        .login .btn-primary:active { transform: translateY(0); }
+        .login .error-box {
+            background: rgba(179,65,74,0.08); border: 1px solid #b3414a; border-radius: 10px;
+            padding: 10px 14px; color: #b3414a; font-weight: 600; font-size: 13px;
+            margin-top: 12px; display: none;
+        }
+        .login .error-box.show { display: block; animation: fadein 0.3s; }
+        .login .info-text { font-size: 12px; color: #6b7a88; margin-top: 12px; border-top: 1px solid rgba(29,44,58,0.08); padding-top: 14px; }
+        .login .info-text span { display: inline-block; background: rgba(29,44,58,0.06); padding: 2px 10px; border-radius: 6px; font-weight: 600; color: #1d2c3a; margin: 0 3px; }
+
+        /* === START SCREEN === */
+        .start { padding: 42px 32px 32px; text-align: center; }
+        .start .emblem {
+            width: 68px; height: 68px; background: radial-gradient(circle at 30% 30%, #d4a373, #a67c52);
+            border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 20px -6px rgba(166,124,82,0.6);
+        }
+        .start .emblem svg { width: 34px; height: 34px; fill: #2d1f14; }
+        .start h1 { font-family: 'Baloo Da 2', sans-serif; font-size: 28px; color: #1d2c3a; margin: 0 0 4px; line-height: 1.2; }
+        .start .sub { font-weight: 600; color: #8b2f3c; font-size: 15px; margin: 0 0 16px; letter-spacing: 0.02em; }
+        .start .meta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+        .start .pill {
+            background: rgba(29,44,58,0.06); border: 1px solid rgba(29,44,58,0.12);
+            padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; color: #1d2c3a;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .start .pill svg { width: 14px; height: 14px; }
+        .start .logged-user { font-size: 13px; color: #2a7a4b; font-weight: 600; margin-bottom: 14px; background: rgba(42,122,75,0.06); padding: 8px; border-radius: 10px; border: 1px solid rgba(42,122,75,0.15); }
+        .start .logged-user .logout-btn { color: #b3414a; cursor: pointer; text-decoration: underline; margin-left: 8px; }
+        .start .field { text-align: left; margin-bottom: 18px; }
+        .start .field label { display: block; font-weight: 600; font-size: 13px; color: #1d2c3a; margin-bottom: 6px; }
+        .start .field input {
+            width: 100%; padding: 12px 16px; border-radius: 12px; border: 1.5px solid rgba(29,44,58,0.15);
+            font-family: 'Hind Siliguri', sans-serif; font-size: 15px; background: #fff;
+            transition: 0.2s; outline: none;
+        }
+        .start .field input:focus { border-color: #8b2f3c; box-shadow: 0 0 0 4px rgba(139,47,60,0.08); }
+        .start .field .hint { font-size: 12px; color: #b3414a; font-weight: 600; margin-top: 6px; min-height: 18px; }
+        .start .set-select { text-align: left; margin-bottom: 22px; }
+        .start .set-select label { font-weight: 600; font-size: 13px; color: #1d2c3a; display: block; margin-bottom: 8px; }
+        .start .set-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .start .set-chip {
+            background: #fff; border: 1.5px solid rgba(29,44,58,0.12); border-radius: 12px;
+            padding: 8px 4px; text-align: center; font-weight: 600; font-size: 12px; color: #1d2c3a;
+            cursor: pointer; transition: 0.15s; line-height: 1.3;
+        }
+        .start .set-chip .n { display: block; font-size: 16px; font-weight: 800; margin-bottom: 2px; }
+        .start .set-chip:hover { border-color: #d4a373; }
+        .start .set-chip.active { background: linear-gradient(180deg, #8b2f3c, #6a1e2a); border-color: #6a1e2a; color: #fff; box-shadow: 0 6px 14px -6px rgba(139,47,60,0.5); }
+        .start .btn-primary {
+            width: 100%; padding: 14px; border: none; border-radius: 14px;
+            background: linear-gradient(180deg, #d4a373, #b8895a); color: #1d2c3a;
+            font-family: 'Hind Siliguri', sans-serif; font-weight: 700; font-size: 16px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            cursor: pointer; box-shadow: 0 10px 24px -10px rgba(184,137,90,0.6);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .start .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.04); }
+        .start .btn-primary:active { transform: translateY(0); }
+        .start .btn-primary:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+        .start .btn-primary svg { width:18px; height:18px; }
+
+        /* === QUIZ SCREEN === */
+        .quiz-top { display:flex; align-items:center; justify-content:space-between; padding:18px 24px 14px; border-bottom:1px solid rgba(29,44,58,0.08); gap:12px; }
+        .who { display:flex; align-items:center; gap:10px; min-width:0; }
+        .avatar { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#8b2f3c,#2d4a5e); color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; flex:none; }
+        .who .name { font-weight:700; font-size:14px; color:#1d2c3a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:130px; }
+        .who .setname { font-size:11px; color:#8b2f3c; font-weight:600; }
+        .timer { display:flex; align-items:center; gap:6px; background:rgba(29,44,58,0.06); padding:8px 14px; border-radius:99px; font-weight:700; font-size:14px; color:#1d2c3a; font-variant-numeric:tabular-nums; transition:0.2s; }
+        .timer.warn { background:rgba(179,65,74,0.12); color:#b3414a; }
+        .timer.pulse { animation:pulse 1s infinite; }
+        @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+        .timer svg { width:16px; height:16px; }
+        .progress-wrap { padding:12px 24px 0; }
+        .progress-text { display:flex; justify-content:space-between; font-size:12px; font-weight:600; color:#2d4a5e; margin-bottom:6px; }
+        .progress-bar { height:6px; border-radius:99px; background:rgba(29,44,58,0.08); overflow:hidden; }
+        .progress-fill { height:100%; border-radius:99px; background:linear-gradient(90deg,#8b2f3c,#d4a373); transition:width 0.35s ease; }
+        .qdots { display:flex; flex-wrap:wrap; gap:6px; padding:12px 24px 6px; }
+        .dot { width:10px; height:10px; border-radius:50%; background:rgba(29,44,58,0.15); transition:background 0.2s, transform 0.2s; }
+        .dot.current { background:#d4a373; transform:scale(1.25); }
+        .dot.answered-correct { background:#2a7a4b; }
+        .dot.answered-wrong { background:#b3414a; }
+        .qbody { padding:16px 24px 20px; }
+        .qnum-tag { display:inline-block; background:rgba(139,47,60,0.08); color:#8b2f3c; font-weight:700; font-size:11px; padding:3px 12px; border-radius:99px; margin-bottom:12px; letter-spacing:0.04em; }
+        .qtext { font-size:17px; font-weight:600; color:#1d2c3a; line-height:1.6; margin:0 0 18px; }
+        .options { display:flex; flex-direction:column; gap:10px; }
+        .opt { display:flex; align-items:flex-start; gap:12px; padding:12px 16px; border:1.5px solid rgba(29,44,58,0.1); border-radius:14px; background:#fff; cursor:pointer; transition:0.15s; font-size:14.5px; line-height:1.5; color:#1d2c3a; }
+        .opt:hover { border-color:#d4a373; background:#fffcf7; }
+        .opt .letter { flex:none; width:26px; height:26px; border-radius:50%; border:1.5px solid rgba(29,44,58,0.15); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; background:#f5efe8; color:#1d2c3a; transition:0.15s; }
+        .opt.selected { border-color:#2d4a5e; background:rgba(45,74,94,0.06); }
+        .opt.selected .letter { background:#2d4a5e; border-color:#2d4a5e; color:#fff; }
+        .opt.correct { border-color:#2a7a4b; background:rgba(42,122,75,0.08); }
+        .opt.correct .letter { background:#2a7a4b; border-color:#2a7a4b; color:#fff; }
+        .opt.wrong { border-color:#b3414a; background:rgba(179,65,74,0.08); }
+        .opt.wrong .letter { background:#b3414a; border-color:#b3414a; color:#fff; }
+        .opt.disabled { cursor:default; }
+        .explain { margin-top:16px; padding:12px 16px; border-radius:12px; background:rgba(212,163,115,0.12); border:1px solid rgba(212,163,115,0.3); font-size:13px; line-height:1.6; color:#4d3a28; display:none; }
+        .explain.show { display:block; animation:fadein 0.3s; }
+        @keyframes fadein { from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:translateY(0);} }
+        .explain b { color:#6a1e2a; }
+        .qfoot { display:flex; justify-content:space-between; align-items:center; padding:12px 24px 20px; gap:12px; }
+        .btn-ghost { padding:10px 18px; border-radius:11px; border:1.5px solid rgba(29,44,58,0.12); background:#fff; font-family:'Hind Siliguri',sans-serif; font-weight:600; font-size:13px; color:#1d2c3a; cursor:pointer; transition:0.15s; }
+        .btn-ghost:hover { border-color:#2d4a5e; }
+        .btn-ghost:disabled { opacity:0.4; cursor:not-allowed; }
+        .btn-next { padding:10px 22px; border:none; border-radius:11px; background:linear-gradient(180deg,#2d4a5e,#1d3344); color:#fff; font-family:'Hind Siliguri',sans-serif; font-weight:700; font-size:14px; display:flex; align-items:center; gap:6px; cursor:pointer; box-shadow:0 8px 18px -8px rgba(29,44,58,0.5); transition:0.15s; }
+        .btn-next:hover { filter:brightness(1.08); transform:translateY(-1px); }
+        .btn-next:disabled { opacity:0.5; cursor:not-allowed; transform:none; filter:none; }
+        .btn-next svg { width:16px; height:16px; }
+
+        /* === RESULT SCREEN === */
+        .result { padding:38px 32px 32px; text-align:center; }
+        .ring-wrap { position:relative; width:170px; height:170px; margin:0 auto 18px; }
+        .ring-wrap svg { transform:rotate(-90deg); }
+        .ring-bg { fill:none; stroke:rgba(29,44,58,0.08); stroke-width:14; }
+        .ring-fg { fill:none; stroke-width:14; stroke-linecap:round; transition:stroke-dashoffset 1.2s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        .ring-center .pct { font-family:'Baloo Da 2',sans-serif; font-size:36px; font-weight:800; color:#1d2c3a; line-height:1; }
+        .ring-center .lbl { font-size:11px; font-weight:700; color:#8b2f3c; text-transform:uppercase; letter-spacing:0.06em; margin-top:2px; }
+        .result h2 { font-family:'Baloo Da 2',sans-serif; font-size:22px; color:#1d2c3a; margin:0 0 4px; }
+        .result .greet { font-weight:600; font-size:14px; color:#8b2f3c; margin:0 0 20px; }
+        .stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:24px; }
+        .stat-box { background:#fff; border:1px solid rgba(29,44,58,0.08); border-radius:14px; padding:14px 8px; }
+        .stat-box .v { font-family:'Baloo Da 2',sans-serif; font-size:22px; font-weight:800; color:#1d2c3a; }
+        .stat-box.correct .v { color:#2a7a4b; }
+        .stat-box.wrong .v { color:#b3414a; }
+        .stat-box .l { font-size:11px; font-weight:600; color:#6b7a88; margin-top:2px; }
+        .result-actions { display:flex; gap:10px; }
+        .result-actions .btn-ghost, .result-actions .btn-primary { flex:1; margin:0; }
+        .review-toggle { margin-top:18px; font-size:13px; color:#2d4a5e; font-weight:600; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+        .review-list { text-align:left; margin-top:16px; display:none; max-height:360px; overflow-y:auto; padding-right:4px; }
+        .review-list.show { display:block; }
+        .rev-item { border:1px solid rgba(29,44,58,0.08); border-radius:12px; padding:12px 14px; margin-bottom:8px; background:#fff; }
+        .rev-item .rq { font-size:13px; font-weight:600; color:#1d2c3a; margin-bottom:4px; line-height:1.5; }
+        .rev-item .ra { font-size:12.5px; line-height:1.5; }
+        .rev-item .ra.ok { color:#2a7a4b; font-weight:600; }
+        .rev-item .ra.bad { color:#b3414a; font-weight:600; }
+        .rev-item .ra .correctline { color:#2a7a4b; font-weight:600; display:block; margin-top:2px; }
+        .footer-mark { text-align:center; margin-top:18px; font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:0.04em; }
+        @media (max-width:600px) {
+            .login { padding: 30px 18px 24px; }
+            .start { padding:30px 18px 24px; }
+            .start .set-grid { grid-template-columns:repeat(2,1fr); }
+            .qbody { padding:14px 16px 16px; }
+            .quiz-top { padding:14px 16px 10px; }
+            .progress-wrap { padding:10px 16px 0; }
+            .qdots { padding:8px 16px 4px; }
+            .qfoot { padding:10px 16px 16px; }
+            .result { padding:28px 16px 24px; }
+            .stat-row { gap:6px; }
+        }
+    </style>
+</head>
+<body>
+<div class="stage">
+    <div class="brandbar"><span class="dash"></span><span>দশম শ্রেণি · ইতিহাস</span><span class="dash right"></span></div>
+
+    <!-- ========== LOGIN ========== -->
+    <div class="card" id="screen-login">
+        <div class="login">
+            <div class="emblem"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M6 11v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5" stroke="#2d1f14" stroke-width="1.4" fill="none"/><path d="M22 8v6" stroke="#2d1f14" stroke-width="1.4"/></svg></div>
+            <h1>🔐 লগইন</h1>
+            <p class="sub">প্রথম অধ্যায় · ইতিহাসের ধারণা</p>
+            <div class="field"><label for="login-username">ইউজারনেম</label><input id="login-username" type="text" placeholder="ইউজারনেম দিন" autocomplete="off" /></div>
+            <div class="field"><label for="login-password">পাসওয়ার্ড</label><input id="login-password" type="password" placeholder="পাসওয়ার্ড দিন" autocomplete="off" /></div>
+            <button class="btn-primary" id="login-btn"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" fill="currentColor"/></svg> লগইন</button>
+            <div class="error-box" id="login-error">❌ ভুল ইউজারনেম বা পাসওয়ার্ড। আবার চেষ্টা করুন।</div>
+            <div class="info-text">📌 ইউজারনেম: <span>Ajay21</span> বা <span>Sagun12</span> &nbsp;|&nbsp; 🔑 পাসওয়ার্ড: <span>Ajay7890</span> বা <span>Sagun1223</span></div>
+        </div>
+    </div>
+
+    <!-- ========== START ========== -->
+    <div class="card" id="screen-start" style="display:none;">
+        <div class="start">
+            <div class="emblem"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M6 11v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5" stroke="#2d1f14" stroke-width="1.4" fill="none"/><path d="M22 8v6" stroke="#2d1f14" stroke-width="1.4"/></svg></div>
+            <h1>ইতিহাসের ধারণা</h1>
+            <p class="sub">প্রথম অধ্যায় · আধুনিক ইতিহাসচর্চার বৈচিত্র্য ও উপাদান</p>
+            <div class="logged-user" id="logged-user">👤 লগইন করেছেন: <span id="logged-username">—</span> <span class="logout-btn" id="logout-btn">(লগআউট)</span></div>
+            <div class="meta-row">
+                <span class="pill"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6"/></svg> প্রতি প্রশ্নে ৩০ সেক</span>
+                <span class="pill"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg> ৭টি সেট · ১০৫টি প্রশ্ন</span>
+            </div>
+            <div class="field">
+                <label for="uname">তোমার নাম</label>
+                <input id="uname" type="text" placeholder="যেমন: অর্ণব দাস" maxlength="30" autocomplete="off" />
+                <div class="hint" id="uname-hint"></div>
+            </div>
+            <div class="set-select">
+                <label>সেট বেছে নাও</label>
+                <div class="set-grid" id="set-grid"></div>
+            </div>
+            <button class="btn-primary" id="start-btn"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" fill="currentColor"/></svg> কুইজ শুরু</button>
+        </div>
+    </div>
+
+    <!-- ========== QUIZ ========== -->
+    <div class="card" id="screen-quiz" style="display:none;">
+        <div class="quiz-top">
+            <div class="who"><div class="avatar" id="avatar-init">অ</div><div><div class="name" id="who-name">—</div><div class="setname" id="who-set">সেট ১</div></div></div>
+            <div class="timer" id="timer-box"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.8"/></svg><span id="timer-text">00:30</span></div>
+        </div>
+        <div class="progress-wrap">
+            <div class="progress-text"><span id="progress-label">প্রশ্ন ১ / ১৫</span><span id="score-label">স্কোর: ০</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="qdots" id="qdots"></div>
+        <div class="qbody">
+            <span class="qnum-tag" id="qnum-tag">প্রশ্ন ১</span>
+            <p class="qtext" id="qtext">প্রশ্ন লোড হচ্ছে...</p>
+            <div class="options" id="options"></div>
+            <div class="explain" id="explain"></div>
+        </div>
+        <div class="qfoot">
+            <button class="btn-ghost" id="quit-btn">ছাড়ো</button>
+            <button class="btn-next" id="next-btn" disabled><span id="next-label">পরের প্রশ্ন</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+    </div>
+
+    <!-- ========== RESULT ========== -->
+    <div class="card" id="screen-result" style="display:none;">
+        <div class="result">
+            <div class="ring-wrap">
+                <svg viewBox="0 0 170 170" width="170" height="170">
+                    <circle class="ring-bg" cx="85" cy="85" r="72"/>
+                    <circle class="ring-fg" id="ring-fg" cx="85" cy="85" r="72" stroke="url(#gradRing)"/>
+                    <defs><linearGradient id="gradRing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8b2f3c"/><stop offset="100%" stop-color="#d4a373"/></linearGradient></defs>
+                </svg>
+                <div class="ring-center"><div class="pct" id="ring-pct">০%</div><div class="lbl">ফলাফল</div></div>
+            </div>
+            <h2 id="result-title">দারুণ!</h2>
+            <p class="greet" id="result-greet">শুভেচ্ছা, —</p>
+            <div class="stat-row">
+                <div class="stat-box correct"><div class="v" id="stat-correct">0</div><div class="l">সঠিক</div></div>
+                <div class="stat-box wrong"><div class="v" id="stat-wrong">0</div><div class="l">ভুল</div></div>
+                <div class="stat-box"><div class="v" id="stat-time">0s</div><div class="l">সময়</div></div>
+            </div>
+            <div class="result-actions">
+                <button class="btn-ghost" id="retry-btn">আবার দাও</button>
+                <button class="btn-primary" id="newset-btn" style="background:linear-gradient(180deg,#2d4a5e,#1d3344);color:#fff;box-shadow:0 8px 18px -8px rgba(29,44,58,0.5);">নতুন সেট</button>
+            </div>
+            <div class="review-toggle" id="review-toggle">উত্তর বিস্তারিত দেখো ↓</div>
+            <div class="review-list" id="review-list"></div>
+        </div>
+    </div>
+    <div class="footer-mark">দশম শ্রেণি · ইতিহাস · প্রথম অধ্যায় — ১০৫টি প্রশ্ন</div>
+</div>
+
+<script>
+// ============================================================
+// 🔐 LOGIN
+// ============================================================
+const VALID_USERS = { 'Ajay21':'Ajay7890', 'Sagun12':'Sagun1223' };
+let loggedInUser = null;
+
+// ============================================================
+// 📚 7 SETS × 15 QUESTIONS = 105 ( সম্পূর্ণ প্রথম অধ্যায় )
+// ============================================================
+const QUIZ_SETS = [{
+    id:1, title:'সেট ১', subtitle:'নতুন সামাজিক ইতিহাস, খেলা ও খাদ্যাভ্যাস',
+    questions:[
+        {q:'আধুনিক ইতিহাসচর্চায় "অ্যানাল" (Annales) পত্রিকা কবে প্রকাশিত হয়?',opts:['১৯২০','১৯২৯','১৯৬০','১৯৭০'],ans:1,exp:'ফরাসি ঐতিহাসিক মার্ক ব্লখ, লুসিয়েন ফেবর, ফার্নান্দ ব্রদেল ১৯২৯ সালে "অ্যানাল" পত্রিকা প্রকাশের মধ্য দিয়ে সামাজিক ইতিহাসচর্চার সূত্রপাত ঘটিয়েছিলেন।'},
+        {q:'ভারতে নিম্নবর্গের ইতিহাসচর্চা (Subaltern Studies) কবে শুরু হয়?',opts:['১৯৬০','১৯৭০','১৯৮২','১৯৮৮'],ans:2,exp:'অধ্যাপক রণজিৎ গুহ রচিত "সাবল্টার্ন স্টাডিজ"-এর প্রথম খণ্ড ১৯৮২ সালে প্রকাশের দ্বারা ভারতে নিম্নবর্গের ইতিহাসচর্চা শুরু হয়।'},
+        {q:'"নিম্নবর্গের মানুষ নিজেদের কথা নিজেদের মতো করে বলতে পারে না" — উক্তিটি কার?',opts:['রণজিৎ গুহ','গায়ত্রী স্পিভাক','পার্থ চট্টোপাধ্যায়','গৌতম ভদ্র'],ans:1,exp:'নিম্নবর্গের ইতিহাসচর্চার কাঠিন্য বোঝাতে প্রখ্যাত চিন্তাবিদ গায়ত্রী স্পিভাক এই মন্তব্যটি করেছিলেন।'},
+        {q:'"ব্রিটিশ সোসাইটি অফ স্পোর্টস হিস্ট্রি" কবে প্রতিষ্ঠিত হয়?',opts:['১৯৭০','১৯৭৪','১৯৭৬','১৯৮২'],ans:3,exp:'খেলাধুলার ইতিহাস নিয়ে সাংগঠনিক চর্চার জন্য ইউরোপে ১৯৮২ সালে এই সংস্থাটি প্রতিষ্ঠিত হয়েছিল।'},
+        {q:'ভারতে খেলার ইতিহাস নিয়ে প্রথম কে গবেষণা করেন?',opts:['রামচন্দ্র গুহ','বোরিয়া মজুমদার','সৌমেন মিত্র','কৌশিক বন্দ্যোপাধ্যায়'],ans:2,exp:'১৯৮৮ সালে সৌমেন মিত্র "ঔপনিবেশিক বাংলায় ফুটবল, জাতীয়তাবাদ, সাম্প্রদায়িকতা ও উগ্রপ্রাদেশিকতা" শীর্ষক গবেষণার মাধ্যমে ভারতে প্রথম খেলার ইতিহাস নিয়ে কাজ শুরু করেন।'},
+        {q:'মোহনবাগান ক্লাব কবে আই.এফ.এ (IFA) শিল্ড জয় করেছিল?',opts:['১৮৮৯','১৮৯৬','১৯১১','১৯২০'],ans:2,exp:'১৯১১ সালে মোহনবাগান ইংরেজদের ইস্ট ইয়র্ক ক্লাবকে হারিয়ে আই.এফ.এ শিল্ড জিতেছিল, যা পরাধীন ভারতে দেশবিজয়ের মতো জাতীয়তাবোধের সঞ্চার করেছিল।'},
+        {q:'"খেলা যখন ইতিহাস" গ্রন্থটি কার লেখা?',opts:['রামচন্দ্র গুহ','বোরিয়া মজুমদার','রিচার্ড হোল্ট','কৌশিক বন্দ্যোপাধ্যায়'],ans:3,exp:'তরুণ ঐতিহাসিক কৌশিক বন্দ্যোপাধ্যায় ভারতের ইতিহাসচর্চায় খেলাধুলার প্রভাব ও জাতীয়তাবাদ নিয়ে এই গ্রন্থটি রচনা করেছেন।'},
+        {q:'প্রাচীন গ্রিসের অলিম্পিয়াতে প্রথম অলিম্পিক গেমস কবে চালু হয়েছিল?',opts:['৭৭৬ খ্রিস্টপূর্ব','৪৮০ খ্রিস্টপূর্ব','১৮৯৬ খ্রিস্টাব্দ','১৯১১ খ্রিস্টাব্দ'],ans:0,exp:'প্রাচীন গ্রিসের অলিম্পিয়াতে প্রথম অলিম্পিক গেমস চালু হয়েছিল ৭৭৬ খ্রিস্টপূর্বাব্দে।'},
+        {q:'আধুনিক ইতিহাসচর্চায় "তলা থেকে ইতিহাস" (History from below) পদ্ধতি কোন ইতিহাস রচনায় ব্যবহৃত হয়?',opts:['সামরিক ইতিহাস','নতুন সামাজিক ইতিহাস','খেলার ইতিহাস','শহরের ইতিহাস'],ans:1,exp:'নতুন সামাজিক ইতিহাসে সমাজের উচ্চ-নীচ সব শ্রেণির সাধারণ মানুষের কথা লেখা হয়, তাই এখানে "History from below" পদ্ধতি ব্যবহৃত হয়।'},
+        {q:'ভারতে কাঁচা লঙ্কা ও আলুর ব্যবহার কাদের প্রভাবে শুরু হয়েছিল?',opts:['ইংরেজ','ফরাসি','পোর্তুগিজ','ওলন্দাজ'],ans:2,exp:'খাদ্যাভ্যাসের ইতিহাস থেকে জানা যায়, পোর্তুগিজ উপনিবেশ স্থাপনের পর তাদের প্রভাবে ভারতে কাঁচা লঙ্কা ও আলুর ব্যবহার শুরু হয়।'},
+        {q:'স্কটল্যান্ডের প্রভাবে ভারতীয়দের খাদ্য তালিকায় কোন খাবারটি যুক্ত হয়েছে?',opts:['আলু','কাঁচা লঙ্কা','ওটস্','কেক'],ans:2,exp:'খাদ্যাভ্যাসের ইতিহাস থেকে দেখা যায়, "কেকের দেশ" নামে পরিচিত স্কটল্যান্ডের প্রভাবেই ভারতীয়দের খাদ্য তালিকায় ওটস্ যুক্ত হয়েছিল।'},
+        {q:'স্বদেশি যুগে ব্রিটিশ সাম্রাজ্যবাদের বিরুদ্ধে হাতিয়ার হিসেবে কোন খাদ্যদ্রব্য বর্জন করা হয়েছিল?',opts:['চা','সাদা চিনি','লবণ','কফি'],ans:1,exp:'স্বদেশি যুগে ব্রিটিশ কলে প্রস্তুত সাদা চিনির মতো কিছু বিশেষ খাদ্যদ্রব্য বর্জন করা হয়েছিল, যা খাদ্যকে সাম্রাজ্যবাদের বিরুদ্ধে হাতিয়ার করেছিল।'},
+        {q:'"হাউ টু মেক এ ন্যাশনাল কুইজিন" প্রবন্ধটি কে রচনা করেছেন?',opts:['জে. গ্র্যামিলিয়ন','তপন রায়চৌধুরী','অর্জুন আপ্পাদুরাই','রামচন্দ্র গুহ'],ans:2,exp:'খাদ্যাভ্যাসের বিবর্তন ও তার ইতিহাস সম্পর্কে অর্জুন আপ্পাদুরাই এই উল্লেখযোগ্য প্রবন্ধটি রচনা করেছেন।'},
+        {q:'"অ্যাপেটাইটস: ফুডস ইন প্রি-হিস্ট্রি" গ্রন্থটি কার লেখা?',opts:['জে. গ্র্যামিলিয়ন','তপন রায়চৌধুরী','ইরফান হাবিব','আলফ্রেড ক্রসবি'],ans:0,exp:'প্রাগৈতিহাসিক যুগের মানুষের খাদ্যাভ্যাস ও তার ঐতিহাসিক বিবর্তনের ওপর জে. গ্র্যামিলিয়ন এই গ্রন্থটি রচনা করেছেন।'},
+        {q:'"দ্য পিকাডর বুক অফ ক্রিকেট" গ্রন্থের রচয়িতা কে?',opts:['বোরিয়া মজুমদার','রামচন্দ্র গুহ','রিচার্ড হোল্ট','কৌশিক বন্দ্যোপাধ্যায়'],ans:1,exp:'বিখ্যাত ঐতিহাসিক রামচন্দ্র গুহ ক্রিকেট খেলার বিবর্তন ও ইতিহাস নিয়ে এই বিখ্যাত গ্রন্থটি রচনা করেছেন।'}
+    ]
+},{
+    id:2, title:'সেট ২', subtitle:'শিল্পচর্চা, পোশাক-পরিচ্ছদ, যানবাহন ও যোগাযোগ',
+    questions:[
+        {q:'ভারতীয় সংগীতের প্রধান উৎস কোন বেদ?',opts:['ঋগ্বেদ','সামবেদ','যজুর্বেদ','অথর্ববেদ'],ans:1,exp:'শিল্পচর্চার ইতিহাস থেকে জানা যায়, প্রাচীন ভারতীয় সংগীতের প্রধান উৎস হলো "সামবেদ"।'},
+        {q:'"নমো হিন্দুস্থান" স্বদেশি গানটি কে রচনা করেছিলেন?',opts:['রবীন্দ্রনাথ ঠাকুর','দ্বিজেন্দ্রলাল রায়','রজনীকান্ত সেন','সরলা দেবী চৌধুরানী'],ans:3,exp:'সরলা দেবী চৌধুরানী "নমো হিন্দুস্থান" নামে এই বিখ্যাত স্বদেশি গানটি রচনা করেছিলেন।'},
+        {q:'"কথাকলি" ভারতের কোন রাজ্যের একটি প্রখ্যাত নৃত্যশৈলী?',opts:['তামিলনাড়ু','অন্ধ্রপ্রদেশ','কর্ণাটক','কেরল'],ans:3,exp:'কথাকলি হলো কেরল রাজ্যের একটি ঐতিহ্যবাহী নৃত্যশৈলী।'},
+        {q:'প্রাচ্যকেন্দ্রিক পাশ্চাত্য নৃত্যরীতির প্রবর্তন কে করেন?',opts:['উদয়শঙ্কর','পণ্ডিত বিরজু মহারাজ','শম্ভু মহারাজ','কেলুচরণ মহাপাত্র'],ans:0,exp:'স্বাধীনতার পর প্রখ্যাত নৃত্যশিল্পী উদয়শঙ্কর প্রাচ্য ও পাশ্চাত্য নৃত্যরীতির সংমিশ্রণ ঘটিয়ে এক নতুন ধারা প্রবর্তন করেছিলেন।'},
+        {q:'ভরত মুনির রচনায় "নাট্যশাস্ত্র"-কে কী বলা হয়েছে?',opts:['তৃতীয় বেদ','চতুর্থ বেদ','পঞ্চম বেদ','ষষ্ঠ বেদ'],ans:2,exp:'প্রাচীন ভারতীয় সংস্কৃতিতে নাটকের গুরুত্ব এতটাই বেশি ছিল যে, ভরত মুনির রচনায় নাট্যশাস্ত্র "পঞ্চম বেদ" নামে অভিহিত হয়েছে।'},
+        {q:'"অঙ্গার" ও "টিনের তলোয়ার" নাটক দুটির রচয়িতা কে?',opts:['দীনবন্ধু মিত্র','জ্যোতিরিন্দ্রনাথ ঠাকুর','বিজন ভট্টাচার্য','উৎপল দত্ত'],ans:3,exp:'স্বাধীনতার পরবর্তীকালে রাজনৈতিক ও সামাজিক প্রতিবাদের হাতিয়ার হিসেবে উৎপল দত্ত এই বিখ্যাত নাটকগুলি রচনা করেছিলেন।'},
+        {q:'ভারতের প্রথম নির্বাক চলচ্চিত্র কোনটি?',opts:['আলম আরা','বিল্বমঙ্গল','রাজা হরিশ্চন্দ্র','জামাইষষ্ঠী'],ans:2,exp:'১৯১৩ সালে দাদাসাহেব ফালকে নির্মিত "রাজা হরিশ্চন্দ্র" হলো ভারতীয় চলচ্চিত্রের সূচনাকারী প্রথম নির্বাক চলচ্চিত্র।'},
+        {q:'বাংলা ভাষার প্রথম সবাক চলচ্চিত্র কোনটি?',opts:['বিল্বমঙ্গল','জামাইষষ্ঠী','মেঘে ঢাকা তারা','পথের পাঁচালি'],ans:1,exp:'১৯৩১ সালে মুক্তিপ্রাপ্ত "জামাইষষ্ঠী" হলো বাংলা ভাষার সর্বপ্রথম সবাক বা শব্দযুক্ত চলচ্চিত্র।'},
+        {q:'"একেই বলে শুটিং" গ্রন্থটি কে রচনা করেছেন?',opts:['ঋত্বিক কুমার ঘটক','সত্যজিৎ রায়','তপন সিংহ','দাদাসাহেব ফালকে'],ans:1,exp:'চলচ্চিত্রের বিষয় ও নির্মাণকৌশল নিয়ে সত্যজিৎ রায় এই গ্রন্থটি রচনা করেছেন।'},
+        {q:'পারসি মহিলাদের অনুকরণে "বোম্বাই দস্তুর" শাড়ি পরার কৌশল কে উদ্ভাবন করেন?',opts:['স্বর্ণকুমারী দেবী','বেগম রোকেয়া','জ্ঞানদানন্দিনী দেবী','সরলা দেবী চৌধুরানী'],ans:2,exp:'ঠাকুরবাড়ির সদস্যা জ্ঞানদানন্দিনী দেবী পারসি মহিলাদের অনুকরণে এই আধুনিক শাড়ি পরার কৌশল উদ্ভাবন করেছিলেন।'},
+        {q:'ঘোমটার বদলে টুপি ব্যবহার করতেন কোন বাঙালি লেখিকা?',opts:['স্বর্ণকুমারী দেবী','জ্ঞানদানন্দিনী দেবী','বেগম রোকেয়া','অবলা বসু'],ans:0,exp:'আধুনিকতার উন্মেষের সঙ্গে সঙ্গে স্বর্ণকুমারী দেবী ঘোমটার বদলে টুপি ব্যবহার করতেন।'},
+        {q:'"বাঙালির বেশবাস: বিবর্তনের রূপরেখা" গ্রন্থটি কে রচনা করেছেন?',opts:['কার্ল কোহলার','মলয় রায়','তপন রায়চৌধুরী','বিনোদবিহারী মুখোপাধ্যায়'],ans:1,exp:'পোশাক-পরিচ্ছদের ইতিহাস ও তার সামাজিক বিবর্তন নিয়ে মলয় রায় এই গ্রন্থটি রচনা করেছেন।'},
+        {q:'ভারতে কবে প্রথম রেলপথ স্থাপিত হয়?',opts:['১৮৫৩','১৮৫৪','১৮৫৮','১৮৬২'],ans:0,exp:'যোগাযোগ ও যাতায়াত ব্যবস্থার ইতিহাসে ১৮৫৩ সালে ভারতে প্রথম রেলপথ স্থাপিত হয়।'},
+        {q:'কোন গভর্নর জেনারেলের আমলে বোম্বে থেকে থানে পর্যন্ত প্রথম রেলপথ স্থাপিত হয়?',opts:['লর্ড বেন্টিঙ্ক','লর্ড ক্যানিং','লর্ড ডালহৌসি','লর্ড হার্ডিঞ্জ'],ans:2,exp:'লর্ড ডালহৌসির উদ্যোগে ১৮৫৩ সালে বোম্বে থেকে থানে পর্যন্ত ভারতের প্রথম রেলপথটি স্থাপিত হয়েছিল।'},
+        {q:'"দি অ্যাসোসিয়েশন অফ ড্রেস হিস্টোরিয়ানস" সংস্থাটি কবে ইংল্যান্ডে প্রতিষ্ঠিত হয়?',opts:['১৯৭০','১৯৮২','১৯৯১','১৯৯৬'],ans:2,exp:'পোশাকের ইতিহাসচর্চাকে প্রাতিষ্ঠানিক রূপ দেওয়ার জন্য ১৯৯১ সালে ইংল্যান্ডে এই সংস্থাটি প্রতিষ্ঠা লাভ করে।'}
+    ]
+},{
+    id:3, title:'সেট ৩', subtitle:'দৃশ্যশিল্প, স্থাপত্য, স্থানীয় ও শহরের ইতিহাস এবং সামরিক ইতিহাস',
+    questions:[
+        {q:'"রাধা-কৃষ্ণ" (১৮৯৫) চিত্রমালাটি কে সৃষ্টি করেন?',opts:['গগনেন্দ্রনাথ ঠাকুর','অবনীন্দ্রনাথ ঠাকুর','নন্দলাল বসু','বিনোদবিহারী মুখোপাধ্যায়'],ans:1,exp:'১৮৯৫ সালে অবনীন্দ্রনাথ ঠাকুর "রাধাকৃষ্ণ" চিত্রমালা সৃষ্টি করেন, যেখানে আধুনিক চিত্রকলায় পাশ্চাত্য প্রভাবমুক্ত স্বদেশ চেতনা রূপ পেয়েছিল।'},
+        {q:'নব্যবঙ্গীয় চিত্রকলার উন্মেষে অবনীন্দ্রনাথের পাশাপাশি আর কে নেতৃত্ব দিয়েছিলেন?',opts:['ই. বি. হ্যাভেল','জেমস ফার্গুসন','পার্সি ব্রাউন','হার্বার্ট বেকার'],ans:0,exp:'ই. বি. হ্যাভেল এবং অবনীন্দ্রনাথ ঠাকুরের নেতৃত্বেই নব্যবঙ্গীয় চিত্রকলার এক নতুন উন্মেষ ঘটেছিল।'},
+        {q:'"চিত্রকথা" নামক শিল্পকলা বিষয়ক গ্রন্থটি কে রচনা করেছেন?',opts:['অবনীন্দ্রনাথ ঠাকুর','অশোক মিত্র','বিনোদবিহারী মুখোপাধ্যায়','গীতা কাপুর'],ans:2,exp:'দৃশ্যশিল্প ও চিত্রাঙ্কন শৈলীর বিবর্তন নিয়ে বিনোদবিহারী মুখোপাধ্যায় "চিত্রকথা" গ্রন্থটি রচনা করেছেন।'},
+        {q:'স্বাধীনতা আন্দোলনের দৃশ্যশিল্পের ইতিহাস রচনার জন্য এইচ. বোস কোন মাধ্যমে উল্লেখযোগ্য অবদান রেখেছিলেন?',opts:['ছবি আঁকা','ফোটোগ্রাফি','ভাস্কর্য','চলচ্চিত্র'],ans:1,exp:'হেমেন্দ্রনাথ বোস (এইচ. বোস) স্বাধীনতা আন্দোলনের বেশ কয়েকটি দুর্মূল্য ফোটোগ্রাফ তুলেছিলেন, যা ইতিহাসের এক গুরুত্বপূর্ণ দলিল।'},
+        {q:'ভারতে গথিক স্থাপত্যের প্রথম নিদর্শন হিসেবে কোন ইমারতটিকে ধরা হয়?',opts:['এশিয়াটিক সোসাইটি','টাউন হল','কলকাতা হাইকোর্ট','ভিক্টোরিয়া মেমোরিয়াল'],ans:2,exp:'১৮৭২ সালে ব্রিটিশদের দ্বারা নির্মিত কলকাতা হাইকোর্টকে গথিক স্থাপত্যের প্রথম নিদর্শন হিসেবে ধরা হয়।'},
+        {q:'এডুইন লুটিয়েন্স এবং হার্বার্ট বেকারের পরিচালনায় কোন বিখ্যাত ভবনটি নির্মিত হয়?',opts:['ভিক্টোরিয়া মেমোরিয়াল','কলকাতা হাইকোর্ট','রাষ্ট্রপতি ভবন (ভাইসরয়েস হাউস)','এশিয়াটিক সোসাইটি'],ans:2,exp:'এডুইন লুটিয়েন্স এবং হার্বার্ট বেকারের পরিচালনায় ভাইসরয়েস হাউস তৈরি হয়েছিল, যা বর্তমানে রাষ্ট্রপতি ভবন।'},
+        {q:'"হিস্ট্রি অফ ইন্ডিয়া অ্যান্ড ইস্টার্ন আর্কিটেকচার" গ্রন্থটি কার লেখা?',opts:['পার্সি ব্রাউন','জেমস ফার্গুসন','শোভা সিং','এডুইন লুটিয়েন্স'],ans:1,exp:'ভারতের প্রাচীন ও পূর্বের স্থাপত্যকলার ইতিহাস নিয়ে জেমস ফার্গুসন এই গ্রন্থটি রচনা করেছেন।'},
+        {q:'ভারতের প্রথম স্থানীয় ইতিহাসমূলক গ্রন্থ কোনটি?',opts:['নদীয়া কাহিনী','রাজতরঙ্গিণী','মল্লভূম বিষ্ণুপুরের ইতিহাস','কোচবিহারের ইতিহাস'],ans:1,exp:'দ্বাদশ শতকে কলহনের লেখা "রাজতরঙ্গিণী" হলো ভারতের প্রথম স্থানীয় ইতিহাসমূলক গ্রন্থ।'},
+        {q:'কুমুদনাথ মল্লিক রচিত স্থানীয় ইতিহাসমূলক গ্রন্থটির নাম কী?',opts:['নদীয়া কাহিনী','মল্লভূম বিষ্ণুপুরের ইতিহাস','কোচবিহারের ইতিহাস','রাজতরঙ্গিণী'],ans:0,exp:'কুমুদনাথ মল্লিকের লেখা "নদীয়া কাহিনী" গ্রন্থটি থেকে নদীয়া জেলার স্থানীয় ইতিহাস প্রসঙ্গে নানান তথ্য পাওয়া যায়।'},
+        {q:'শহরের ইতিহাসচর্চা কবে বিকাশ লাভ করে?',opts:['১৯৫০-এর দশকে','১৯৬০-এর দশকে','১৯৭০-এর দশকে','১৯৮০-এর দশকে'],ans:2,exp:'১৯৭০-এর দশকে শহরের ইতিহাসচর্চা বিকাশ লাভ করে, যেখানে একটি শহরের পত্তন, বিবর্তন এবং অবক্ষয়ের ইতিহাস নিয়ে আলোচনা করা হয়।'},
+        {q:'"পোর্টস, টাউনস, সিটিস" গ্রন্থটি কে রচনা করেছেন?',opts:['লক্ষ্মী সুব্রামানিয়ান','যদুনাথ সরকার','সুরেন্দ্রনাথ সেন','বিপান চন্দ্র'],ans:0,exp:'সমুদ্র বাণিজ্যের সঙ্গে শহরের উত্থান-পতনের ইতিহাস বিশ্লেষণ করে লক্ষ্মী সুব্রামানিয়ান এই গ্রন্থটি রচনা করেছেন।'},
+        {q:'প্রথম সামরিক ইতিহাসচর্চা কোথায় শুরু হয়?',opts:['আমেরিকায়','ফ্রান্সে','ইংল্যান্ডে','জার্মানিতে'],ans:2,exp:'১৯৭০-এর দশকে সামরিক ইতিহাসচর্চা গুরুত্বপূর্ণ হয়ে ওঠে এবং ইংল্যান্ডেই প্রথম এই চর্চা শুরু হয়েছিল।'},
+        {q:'"মিলিটারি হিস্ট্রি অফ ইন্ডিয়া" গ্রন্থটি কে রচনা করেছেন?',opts:['সুরেন্দ্রনাথ সেন','যদুনাথ সরকার','রামচন্দ্র গুহ','কৌশিক বন্দ্যোপাধ্যায়'],ans:1,exp:'স্যার যদুনাথ সরকার তাঁর এই গ্রন্থে ভারতের সামরিক ইতিহাস ও যুদ্ধকৌশলের বিবর্তন নিয়ে আলোচনা করেছেন।'},
+        {q:'"মিলিটারি সিস্টেম অফ দ্য মারাঠাস" গ্রন্থটি কার লেখা?',opts:['যদুনাথ সরকার','সুরেন্দ্রনাথ সেন','অশোক মিত্র','বিনোদবিহারী মুখোপাধ্যায়'],ans:1,exp:'ড. সুরেন্দ্রনাথ সেন তাঁর গবেষণাধর্মী এই গ্রন্থে মারাঠাদের সামরিক ব্যবস্থা ও সংগঠন নিয়ে আলোচনা করেছেন।'},
+        {q:'প্রাচীন ভারতীয় ও গ্রিক-রোমান সংস্কৃতির সংমিশ্রণের পরিচয় কোন শিল্পে পাওয়া যায়?',opts:['গান্ধার শিল্প','মথুরা শিল্প','অমরাবতী শিল্প','গথিক শিল্প'],ans:0,exp:'গান্ধার শিল্পে প্রাচীন ভারতীয় ও গ্রিক-রোমান সংস্কৃতির সংমিশ্রণের পরিচয় পাওয়া যায়।'}
+    ]
+},{
+    id:4, title:'সেট ৪', subtitle:'পরিবেশ, বিজ্ঞান-প্রযুক্তি, চিকিৎসাবিদ্যা ও নারী ইতিহাস',
+    questions:[
+        {q:'পরিবেশ ইতিহাসচর্চা ১৯৭০-এর দশকে প্রথম কোথায় শুরু হয়?',opts:['ইংল্যান্ড','ফ্রান্স','ভারত','আমেরিকা যুক্তরাষ্ট্র'],ans:3,exp:'আমেরিকা যুক্তরাষ্ট্রে প্রথম ১৯৭০-এর দশকে পরিবেশ ইতিহাসচর্চা শুরু হয় এবং ক্রমে তা সারা বিশ্বে ছড়িয়ে পড়ে।'},
+        {q:'প্রথম "বিশ্ব পরিবেশ দিবস" (ইকো ডে) কবে পালিত হয়?',opts:['৫ জুন ১৯৭০','৫ জুন ১৯৭৩','৫ জুন ১৯৭৪','৫ জুন ১৯৮৫'],ans:2,exp:'পরিবেশ রক্ষায় মানুষকে সচেতন করার উদ্দেশ্যে ১৯৭৪ সালের ৫ জুন প্রথম "বিশ্ব পরিবেশ দিবস" পালন করা হয়েছিল।'},
+        {q:'"দ্য সাইলেন্ট স্প্রিং" (The Silent Spring) গ্রন্থের রচয়িতা কে?',opts:['র্যাচেল কারসন','আলফ্রেড ক্রসবি','রামচন্দ্র গুহ','ইরফান হাবিব'],ans:0,exp:'পরিবেশের ইতিহাসের অত্যন্ত গুরুত্বপূর্ণ একটি গ্রন্থ হলো র্যাচেল কারসনের লেখা "দ্য সাইলেন্ট স্প্রিং"।'},
+        {q:'১৯৭৩-৭৪ সালে উত্তরাখণ্ডে চিপকো আন্দোলন কার নেতৃত্বে সংঘটিত হয়েছিল?',opts:['মেধা পাটকর','সুন্দরলাল বহুগুণা','রামচন্দ্র গুহ','অরুন্ধতী রায়'],ans:1,exp:'১৯৭৩-৭৪ সালে সুন্দরলাল বহুগুণার নেতৃত্বে উত্তরাখণ্ডে গাছ কাটার বিরুদ্ধে চিপকো আন্দোলন হয়।'},
+        {q:'"ম্যান অ্যান্ড এনভাইরনমেন্ট" গ্রন্থটি কার লেখা?',opts:['র্যাচেল কারসন','আলফ্রেড ক্রসবি','ইরফান হাবিব','রামচন্দ্র গুহ'],ans:2,exp:'মানুষ ও পরিবেশের মধ্যকার পারস্পরিক সম্পর্ক নিয়ে ইরফান হাবিব এই গ্রন্থটি রচনা করেছেন।'},
+        {q:'চিকিৎসাবিদ্যার ইতিহাসে ভারতের সর্বপ্রথম মহিলা চিকিৎসক কে ছিলেন?',opts:['আনন্দীবাই জোশী','কাদম্বিনী গঙ্গোপাধ্যায়','চন্দ্রমুখী বসু','অবলা বসু'],ans:1,exp:'ঔপনিবেশিক বাংলায় চিকিৎসাবিদ্যার ইতিহাসে সর্বপ্রথম মহিলা চিকিৎসক হিসেবে খ্যাতি লাভ করেছিলেন কাদম্বিনী গঙ্গোপাধ্যায়।'},
+        {q:'"আ হিস্ট্রি অফ হিন্দু কেমিস্ট্রি" গ্রন্থটি কে রচনা করেন?',opts:['ডা. মহেন্দ্রলাল সরকার','জগদীশচন্দ্র বসু','প্রফুল্লচন্দ্র রায়','মেঘনাদ সাহা'],ans:2,exp:'ভারতে বিজ্ঞান ও প্রযুক্তি চর্চার ইতিহাস প্রসঙ্গে আচার্য প্রফুল্লচন্দ্র রায় এই গবেষণামূলক গ্রন্থটি রচনা করেছিলেন।'},
+        {q:'"সায়েন্স, টেকনোলজি অ্যান্ড মেডিসিন ইন কলোনিয়াল ইন্ডিয়া" গ্রন্থটি কার লেখা?',opts:['জে. ডি. বার্নাল','ডেভিড আর্নল্ড','আলফ্রেড ক্রসবি','রিচার্ড হোল্ট'],ans:1,exp:'ঔপনিবেশিক ভারতের বিজ্ঞান, প্রযুক্তি এবং চিকিৎসাবিদ্যার ঐতিহাসিক বিবর্তন নিয়ে ডেভিড আর্নল্ড এই গ্রন্থটি রচনা করেছেন।'},
+        {q:'সম্মিলিত জাতিপুঞ্জ কোন বছরটিকে "আন্তর্জাতিক নারী বর্ষ" হিসেবে পালন করার সিদ্ধান্ত নেয়?',opts:['১৯৭০','১৯৭৫','১৯৮০','১৯৮৮'],ans:1,exp:'বিশ্বের সমস্ত নারীজাতির প্রতি সম্মান প্রদর্শনের উদ্দেশ্যে জাতিপুঞ্জ ১৯৭৫ সালকে "নারী বর্ষ" হিসেবে পালনের সিদ্ধান্ত নেয়।'},
+        {q:'নারী ইতিহাসের প্রধান তিনটি ধারার কথা কোন নারীবাদী ঐতিহাসিক উল্লেখ করেছেন?',opts:['গায়ত্রী স্পিভাক','নীরা দেশাই','জেরাল্ডিন ফোর্বস','উমা দেবী'],ans:2,exp:'জেরাল্ডিন ফোর্বস নারী ইতিহাসচর্চার প্রধান তিনটি ধারার কথা তাঁর লেখায় উল্লেখ করেছেন।'},
+        {q:'যাদবপুর বিশ্ববিদ্যালয়ে "মানবীবিদ্যাচর্চা কেন্দ্র" বা "স্কুল অফ উইমেন স্টাডিস" কবে প্রতিষ্ঠিত হয়?',opts:['১৯৭৫','১৯৮০','১৯৮৫','১৯৮৮'],ans:3,exp:'নারীশিক্ষা ও নারী ইতিহাসচর্চার কেন্দ্র হিসেবে ১৯৮৮ সালে যাদবপুর বিশ্ববিদ্যালয়ে "মানবীবিদ্যাচর্চা কেন্দ্র" প্রতিষ্ঠিত হয়েছিল।'},
+        {q:'"দি ইন্ডিয়ান উইমেন: ফ্রম পর্দা টু মডার্নিটি" গ্রন্থটির রচয়িতা কে?',opts:['বি. আর. নন্দা','নীরা দেশাই','জেরাল্ডিন ফোর্বস','গায়ত্রী স্পিভাক'],ans:0,exp:'নারী ইতিহাস সম্পর্কিত মূল্যবান গবেষণাগ্রন্থগুলির মধ্যে বি. আর. নন্দার লেখা এই গ্রন্থটি অত্যন্ত উল্লেখযোগ্য।'},
+        {q:'দেবেন্দ্রনাথ ঠাকুরের কন্যা সৌদামিনী দেবী রচিত গ্রন্থটির নাম কী?',opts:['বাবার কথা','পিতৃস্মৃতি','জীবনের ঝরাপাতা','সেদিনের কথা'],ans:1,exp:'সৌদামিনী দেবী নারী ইতিহাসের অন্যতম উপাদান হিসেবে তাঁর স্মৃতিকথামূলক গ্রন্থ "পিতৃস্মৃতি" রচনা করেন।'},
+        {q:'১৯৭০-এর দশকে নারী ও পরিবেশ ইতিহাসচর্চাকে কেন্দ্র করে কোন নতুন ধারণার উদ্ভব হয়েছে?',opts:['ইকো-ফেমিনিজম','সাইলেন্ট স্প্রিং','টোটাল হিস্ট্রি','সাবল্টার্ন স্টাডিজ'],ans:0,exp:'নারী এবং পরিবেশ উভয়ের ইতিহাসচর্চাকে কেন্দ্র করে ১৯৭০-এর দশকে "ইকো-ফেমিনিজম" ধারণাটির উদ্ভব ঘটে।'},
+        {q:'অবনীন্দ্রনাথের কন্যা উমা দেবী রচিত নারী ইতিহাস সম্পর্কিত গ্রন্থ কোনটি?',opts:['বাবার কথা','পিতৃস্মৃতি','উইমেন ইন মডার্ন ইন্ডিয়া','বাগেশ্বরী প্রবন্ধমালা'],ans:0,exp:'উমা দেবী রচিত গ্রন্থটির নাম হলো "বাবার কথা"।'}
+    ]
+},{
+    id:5, title:'সেট ৫', subtitle:'আধুনিক ইতিহাসচর্চার উপাদান – সরকারি নথিপত্র',
+    questions:[
+        {q:'ভারতের "জাতীয় মহাফেজখানা" বা ন্যাশনাল আর্কাইভস কোথায় অবস্থিত?',opts:['কলকাতায়','মুম্বাইতে','চেন্নাইয়ে','দিল্লিতে'],ans:3,exp:'আধুনিক ভারতের ইতিহাসচর্চার অন্যতম প্রধান উপাদান সরকারি নথিপত্র সংরক্ষণের জন্য জাতীয় মহাফেজখানা দিল্লিতে অবস্থিত।'},
+        {q:'কলকাতায় প্রথম "রেকর্ড রুম" (Record Room) কবে তৈরি হয়েছিল?',opts:['১৮৫৮','১৮৭২','১৮৯১','১৯১১'],ans:2,exp:'সরকারি চিঠিপত্র ও প্রতিবেদন সংরক্ষণের জন্য ১৮৯১ সালে কলকাতায় প্রথম রেকর্ড রুম তৈরি করা হয়, যা ১৯১১ সালে দিল্লিতে স্থানান্তরিত হয়।'},
+        {q:'ব্রিটিশ গোয়েন্দা রিপোর্টে কোন প্রতিষ্ঠানকে "সন্ত্রাসবাদী কার্যকলাপের কেন্দ্র" হিসেবে উল্লেখ করা হয়েছিল?',opts:['ব্রাহ্মসমাজ','রামকৃষ্ণ মঠ ও মিশন','তত্ত্ববোধিনী সভা','এশিয়াটিক সোসাইটি'],ans:1,exp:'ব্রিটিশ গোয়েন্দারা রামকৃষ্ণ মঠ ও মিশনকে সে যুগে সন্ত্রাসবাদী কার্যকলাপের কেন্দ্র হিসেবে সন্দেহ করত।'},
+        {q:'"হিস্ট্রি অফ ইন্ডিয়ান মিউটিনি" গ্রন্থটি কে রচনা করেন?',opts:['ফরেস্ট','ম্যালেসন','হোমস','জেমস মিল'],ans:0,exp:'১৮৫৭-এর মহাবিদ্রোহের প্রত্যক্ষদর্শী ফরেস্ট "হিস্ট্রি অফ ইন্ডিয়ান মিউটিনি" গ্রন্থটি রচনা করেন।'},
+        {q:'কোন ভাইসরয়ের গোপন চিঠিপত্র থেকে বঙ্গভঙ্গের প্রকৃত উদ্দেশ্য স্পষ্ট হয়?',opts:['লর্ড ক্যানিং','লর্ড ডালহৌসি','লর্ড কার্জন','লর্ড মিন্টো'],ans:2,exp:'লর্ড কার্জন এবং রিজলির ব্যক্তিগত চিঠিপত্র থেকে জানা যায়, বাংলা ভাগ করে বাঙালির রাজনৈতিক শক্তিকে খর্ব করাই ছিল বঙ্গভঙ্গের প্রকৃত উদ্দেশ্য।'},
+        {q:'"হিউম-ডাফরিন পত্রালাপ" কোন রাজনৈতিক দল প্রতিষ্ঠার সঙ্গে যুক্ত?',opts:['মুসলিম লিগ','জাতীয় কংগ্রেস','কমিউনিস্ট পার্টি','স্বরাজ্য দল'],ans:1,exp:'হিউম এবং ডাফরিনের মধ্যে পত্রালাপ থেকেই ১৮৮৫ সালে জাতীয় কংগ্রেসের জন্ম হয়েছিল বলে মনে করা হয়।'},
+        {q:'"টেররিজম ইন বেঙ্গল" গ্রন্থটির রচয়িতা কে?',opts:['সুরঞ্জন দাস','অমিয় কুমার সামন্ত','রণজিৎ গুহ','পার্থ চট্টোপাধ্যায়'],ans:1,exp:'সরকারি নথিপত্র ও পুলিশি প্রতিবেদনের ব্যবহার করে অমিয় কুমার সামন্ত ১৯০৫-৩৯ পর্যন্ত বাংলার সন্ত্রাসবাদী কার্যকলাপ নিয়ে এই গ্রন্থ রচনা করেন।'},
+        {q:'"দ্য গুন্ডাস: টুওয়ার্ডস এ রিকনস্ট্রাকশন অফ দ্য ক্যালকাটা আন্ডারওয়ার্ল্ড" গ্রন্থটি কে রচনা করেছেন?',opts:['সুরঞ্জন দাস','অমিয় কুমার সামন্ত','সুমিত সরকার','গৌতম ভদ্র'],ans:0,exp:'সুরঞ্জন দাস পুলিশি প্রতিবেদন ও গোয়েন্দা রিপোর্টের সাহায্যে কলকাতার আন্ডারওয়ার্ল্ডের ইতিহাস তুলে ধরেছেন।'},
+        {q:'সরকারি নথিপত্রের একটি প্রধান সীমাবদ্ধতা কী?',opts:['সহজে পাওয়া যায়','সবসময় দেশীয় ভাষায় লেখা','ব্রিটিশদের আমলাতান্ত্রিক দৃষ্টিভঙ্গিতে রচিত','সাধারণ মানুষের কথা বেশি থাকে'],ans:2,exp:'সরকারি নথিপত্র ব্রিটিশ সরকারের নিজেদের শাসন ও স্বার্থরক্ষার দৃষ্টিভঙ্গি থেকে লেখা হতো, তাই সাধারণ জনগণের দৃষ্টিভঙ্গি সেখানে উপেক্ষিত থেকেছে।'},
+        {q:'১৯১৬ সালের কোন আন্দোলন নিয়ে ব্রিটিশ সরকার শঙ্কাবোধ করেছিল?',opts:['বঙ্গভঙ্গ আন্দোলন','হোমরুল আন্দোলন','অহিংস অসহযোগ আন্দোলন','ভারত ছাড়ো আন্দোলন'],ans:1,exp:'অ্যানি বেসান্ত ও তিলকের ১৯১৬ সালের হোমরুল আন্দোলনের ব্যাপকতা দেখে ব্রিটিশ সরকার আতঙ্কিত হয়েছিল।'},
+        {q:'ব্রিটিশদের শিক্ষাভাবনার পরিচয় পাওয়ার জন্য কোন নথিটি গুরুত্বপূর্ণ?',opts:['মেকলে মিনিট','নীল কমিশনের রিপোর্ট','ফরেস্টের প্রতিবেদন','কার্জনের চিঠি'],ans:0,exp:'মেকলে মিনিট এবং হান্টার কমিশনের রিপোর্ট থেকে ব্রিটিশদের শিক্ষাবিস্তারের নীতি ও ভাবনার পরিচয় পাওয়া যায়।'},
+        {q:'নীল বিদ্রোহের কারণ জানার জন্য কোন নথিটি প্রাসঙ্গিক?',opts:['মেকলে মিনিট','নীল কমিশনের রিপোর্ট','হান্টার কমিশন','সাইমন কমিশন'],ans:1,exp:'১৮৬০ সালের নীল কমিশনের রিপোর্ট থেকে নীল বিদ্রোহের বহু প্রামাণ্য তথ্য পাওয়া যায়।'},
+        {q:'আধুনিক ইতিহাসচর্চায় সরকারি নথিপত্র কটি ভাগে বিভক্ত?',opts:['দুটি','তিনটি','চারটি','পাঁচটি'],ans:1,exp:'সরকারি নথিপত্রকে প্রধানত তিনটি ভাগে ভাগ করা হয়— সরকারি প্রতিবেদন, গোয়েন্দা/পুলিশের প্রতিবেদন এবং সরকারি কর্মচারীদের চিঠিপত্র।'},
+        {q:'নিচের কোনটি সরকারি নথিপত্রের অন্তর্ভুক্ত নয়?',opts:['পুলিশের রিপোর্ট','গোয়েন্দা বিভাগের গোপন নথি','ভাইসরয়ের চিঠি','আত্মজীবনী'],ans:3,exp:'আত্মজীবনী সম্পূর্ণরূপে একটি বেসরকারি ও ব্যক্তিগত উপাদান, সরকারি নথিপত্র নয়।'},
+        {q:'সরকারি নথিপত্র সংরক্ষণের দফতরকে কী বলা হয়?',opts:['মিউজিয়াম','মহাফেজখানা বা লেখ্যাগার','গ্রন্থাগার','গবেষণাগার'],ans:1,exp:'সরকারি মূল্যবান নথিপত্র যে বিশেষ স্থানে সংরক্ষণ করা হয়, তাকে মহাফেজখানা বা লেখ্যাগার (Archive) বলে।'}
+    ]
+},{
+    id:6, title:'সেট ৬', subtitle:'আধুনিক ইতিহাসচর্চার উপাদান – আত্মজীবনী ও স্মৃতিকথা',
+    questions:[
+        {q:'"আত্মজীবনী ইতিহাসকারকে ভুল পথে নিয়ে যায়" — কার মন্তব্য?',opts:['এ. জে. পি. টেলর','ডেভিড আর্নল্ড','রিচার্ড হোল্ট','আলফ্রেড ক্রসবি'],ans:0,exp:'আত্মজীবনীতে লেখকের ব্যক্তিগত স্মৃতির ওপর নির্ভরতা থাকে বলে এ. জে. পি. টেলর এই সতর্কবাণী উচ্চারণ করেছেন।'},
+        {q:'কেশবচন্দ্র সেনের আত্মজীবনীমূলক গ্রন্থটির নাম কী?',opts:['সত্তর বৎসর','জীবনবেদ','সেদিনের কথা','একাত্তরের ডায়েরী'],ans:1,exp:'কেশবচন্দ্র সেন তাঁর জীবন ও আধ্যাত্মিক উপলব্ধির কথা "জীবনবেদ" নামক আত্মজীবনীতে লিপিবদ্ধ করেছেন।'},
+        {q:'"আমি সূর্য সেনের কন্যা" — এই স্মৃতিকথামূলক গ্রন্থটি কার লেখা?',opts:['মণিকুন্তলা সেন','আশালতা সরকার','সুফিয়া কামাল','বাসন্তী দেবী'],ans:1,exp:'আশালতা সরকার মাস্টারদা সূর্য সেনের আদর্শে অনুপ্রাণিত হয়ে এই গ্রন্থটি রচনা করেন।'},
+        {q:'"সত্তর বৎসর" নামক অসম্পূর্ণ আত্মজীবনীটি কার লেখা?',opts:['সুরেন্দ্রনাথ বন্দ্যোপাধ্যায়','বিপিনচন্দ্র পাল','শিবনাথ শাস্ত্রী','রবীন্দ্রনাথ ঠাকুর'],ans:1,exp:'বিপিনচন্দ্র পাল তাঁর জীবনের প্রথম দিকের ঘটনাবলি নিয়ে "সত্তর বৎসর" নামক অসম্পূর্ণ আত্মজীবনীটি রচনা করেছেন।'},
+        {q:'বিপিনচন্দ্র পালের "সত্তর বৎসর" গ্রন্থে কোন সময়কালের কথা বর্ণিত আছে?',opts:['প্রথম ১০ বছর','প্রথম ২২ বছর','প্রথম ৪০ বছর','সম্পূর্ণ জীবন'],ans:1,exp:'এই আত্মজীবনীতে তাঁর জন্ম থেকে শুরু করে জীবনের প্রথম ২২ বছরের (১৮৫৮-১৮৮০) ইতিহাস তুলে ধরা হয়েছে।'},
+        {q:'"সত্তর বৎসর" গ্রন্থটি প্রথম কোন পত্রিকায় প্রকাশিত হয়?',opts:['বঙ্গদর্শন','তত্ত্ববোধিনী','প্রবাসী','সোমপ্রকাশ'],ans:2,exp:'বিপিনচন্দ্র পালের এই আত্মজীবনীটি প্রথম "প্রবাসী" পত্রিকায় ধারাবাহিকভাবে প্রকাশিত হয়েছিল।'},
+        {q:'বিপিনচন্দ্র পাল তাঁর আত্মজীবনী রচনার উদ্দেশ্য কী বলে উল্লেখ করেছেন?',opts:['আত্মপ্রচার','সমকালীন ভারতের রাষ্ট্রিক দলিল রচনা','সাহিত্য সৃষ্টি','নিজের শ্রেষ্ঠত্ব প্রমাণ'],ans:1,exp:'তিনি স্পষ্ট জানিয়েছেন, আত্মপ্রচার নয়, বরং সমকালীন সমাজ ও রাষ্ট্রের যুগ পরিবর্তনের সাক্ষি হিসেবে একটি রাষ্ট্রিক দলিল রচনা করাই তাঁর উদ্দেশ্য ছিল।'},
+        {q:'"স্মৃতি আর ইতিহাস এক নয়" — এই সতর্কবার্তা কে দিয়েছেন?',opts:['বিপিনচন্দ্র পাল','সরলা দেবী চৌধুরানী','রবীন্দ্রনাথ ঠাকুর','মহাত্মা গান্ধি'],ans:2,exp:'রবীন্দ্রনাথ ঠাকুর "জীবনস্মৃতি"-র শুরুতেই বলেছেন, মানুষ স্মৃতির অনেক ছবি নিজের মনে বানিয়ে নেয়, তাই স্মৃতি আর ইতিহাস এক হতে পারে না।'},
+        {q:'রবীন্দ্রনাথ ঠাকুরের "জীবনস্মৃতি" গ্রন্থটি কবে গ্রন্থাকারে প্রকাশিত হয়?',opts:['১৯০৫','১৯১২','১৯২০','১৯৪১'],ans:1,exp:'"জীবনস্মৃতি" প্রথম "প্রবাসী" পত্রিকায় ধারাবাহিক প্রকাশের পর ১৯১২ সালে গ্রন্থাকারে প্রকাশ পায়।'},
+        {q:'"জীবনস্মৃতি" থেকে সমকালীন কোন রাজনৈতিক ঘটনার ইঙ্গিত পাওয়া যায়?',opts:['হিন্দুমেলা ও স্বাদেশিকতা','নীল বিদ্রোহ','ভারত ছাড়ো আন্দোলন','নৌবিদ্রোহ'],ans:0,exp:'"জীবনস্মৃতি"-তে রবীন্দ্রনাথের স্বাদেশিকতা এবং হিন্দুমেলার মতো জাতীয়তাবাদী উদ্যোগের তথ্য পাওয়া যায়।'},
+        {q:'"জীবনের ঝরাপাতা" আত্মজীবনীটি কার লেখা?',opts:['স্বর্ণকুমারী দেবী','সরলা দেবী চৌধুরানী','অবলা বসু','বাসন্তী দেবী'],ans:1,exp:'সরলা দেবী চৌধুরানী তাঁর স্মৃতিকথামূলক আত্মজীবনী "জীবনের ঝরাপাতা" রচনা করেছিলেন।'},
+        {q:'"জীবনের ঝরাপাতা"-তে সরলা দেবী কোন সময়কালের কথা লিখেছেন?',opts:['১৮৭২-১৯০৫','১৯০৫-১৯৪৭','১৯২০-১৯৩০','সম্পূর্ণ জীবন'],ans:0,exp:'এই আত্মজীবনীতে তাঁর জন্ম ১৮৭২ থেকে ১৯০৫ সালে বিবাহের আগে পর্যন্ত সময়ের স্মৃতি বর্ণিত রয়েছে।'},
+        {q:'"জীবনের ঝরাপাতা" গ্রন্থটি ১৯৪৪-৪৫ সালে কোন পত্রিকায় প্রকাশিত হয়?',opts:['প্রবাসী','দেশ','আনন্দবাজার','বামাবোধিনী'],ans:1,exp:'এই গুরুত্বপূর্ণ আত্মজীবনীটি "দেশ" পত্রিকায় ধারাবাহিকভাবে প্রকাশ পেয়েছিল।'},
+        {q:'সরলা দেবী চৌধুরানী কোন উৎসব চালু করেছিলেন?',opts:['শিবাজি উৎসব','চৈত্র মেলা','বীরাষ্টমী ও প্রতাপাদিত্য উৎসব','দুর্গোৎসব'],ans:2,exp:'তিনি তরুণদের শৌর্যবীর্যে দীক্ষিত করতে বীরাষ্টমী, প্রতাপাদিত্য এবং উদয়াদিত্য উৎসবের প্রচলন করেছিলেন।'},
+        {q:'"লক্ষ্মীর ভাণ্ডার" ও "ভারত স্ত্রী মহামণ্ডল" গঠনের কথা কোন আত্মজীবনী থেকে জানা যায়?',opts:['সত্তর বৎসর','জীবনস্মৃতি','জীবনের ঝরাপাতা','সেদিনের কথা'],ans:2,exp:'সরলা দেবী চৌধুরানী "জীবনের ঝরাপাতা" গ্রন্থে এই প্রতিষ্ঠানগুলির ইতিহাস লিপিবদ্ধ করেছেন।'}
+    ]
+},{
+    id:7, title:'সেট ৭', subtitle:'আধুনিক ইতিহাসচর্চার উপাদান – চিঠিপত্র, সাময়িকপত্র ও সংবাদপত্র',
+    questions:[
+        {q:'জওহরলাল নেহরু "Letters from a Father to His Daughter" কবে লিখেছিলেন?',opts:['১৯২০','১৯২৮','১৯৩০','১৯৪২'],ans:1,exp:'১৯২৮ সালে কারাগারে বন্দি অবস্থায় নেহরু তাঁর কন্যা ইন্দিরাকে ৩০টি চিঠি লিখেছিলেন।'},
+        {q:'"লেটারস ফ্রম এ ফাদার টু হিজ ডটার" গ্রন্থে মোট কটি চিঠি আছে?',opts:['১০টি','২০টি','৩০টি','৪০টি'],ans:2,exp:'নেহরু পৃথিবীর উৎপত্তি, মানবসমাজের বিবর্তন নিয়ে মোট ৩০টি চিঠি লিখেছিলেন।'},
+        {q:'নেহরুর চিঠিগুলির হিন্দি অনুবাদ "পিতাকে পত্র পুত্রীকে নাম" কে করেছিলেন?',opts:['ড. রাজেন্দ্র প্রসাদ','মহাত্মা গান্ধি','মুনশি প্রেমচাঁদ','রামমনোহর লোহিয়া'],ans:2,exp:'প্রখ্যাত হিন্দি সাহিত্যিক মুনশি প্রেমচাঁদ এই চিঠিগুলি হিন্দিতে অনুবাদ করেছিলেন।'},
+        {q:'নেহরুর চিঠিগুলির বাংলা অনুবাদের নাম কী?',opts:['পিতার চিঠি','কল্যাণীয়াসু ইন্দু','ইন্দিরার প্রতি পিতা','চিঠিপত্র'],ans:1,exp:'নেহরুর এই বিখ্যাত চিঠিগুলির বাংলা অনুবাদের নাম "কল্যাণীয়াসু ইন্দু"।'},
+        {q:'বাংলা ভাষায় সংবাদপত্রের প্রচলন কবে শুরু হয়েছিল?',opts:['১৭৮০','১৮১৮','১৮৩৫','১৮৫৮'],ans:1,exp:'১৭৮০ সালে ইংরেজি সংবাদপত্র শুরু হলেও বাংলা ভাষায় সংবাদপত্রের প্রচলন ১৮১৮ সাল থেকে (দিগদর্শন, সমাচার দর্পণ)।'},
+        {q:'ব্রিটিশ সরকারের কোন ভাইসরয় "দেশীয় ভাষায় সংবাদপত্র আইন" জারি করেছিলেন?',opts:['লর্ড ক্যানিং','লর্ড লিটন','লর্ড রিপন','লর্ড কার্জন'],ans:1,exp:'দেশীয় ভাষার সংবাদপত্রের কণ্ঠরোধ করতে লর্ড লিটন ১৮৭৮ সালে এই আইন জারি করেন।'},
+        {q:'বঙ্কিমচন্দ্রের সম্পাদনায় "বঙ্গদর্শন" কবে প্রথম প্রকাশিত হয়?',opts:['১৮৫৮','১৮৬০','১৮৭২','১৮৮০'],ans:2,exp:'১৮৭২ সালে বঙ্কিমচন্দ্রের সম্পাদনায় প্রকাশিত "বঙ্গদর্শন" জাতীয়তাবাদী চেতনার উন্মেষে অপরিহার্য ছিল।'},
+        {q:'বঙ্কিমচন্দ্র কত বছর "বঙ্গদর্শন" সম্পাদনা করেছিলেন?',opts:['২ বছর','৪ বছর','১০ বছর','১২ বছর'],ans:1,exp:'বঙ্কিমচন্দ্র ৪ বছর সম্পাদনা করার পর এর দায়িত্বভার তাঁর ভ্রাতা সঞ্জীবচন্দ্রকে দেন।'},
+        {q:'"আনন্দমঠ" উপন্যাস ও "বন্দেমাতরম" সংগীত প্রথম কোন পত্রিকায় প্রকাশিত হয়?',opts:['সোমপ্রকাশ','হিন্দু প্যাট্রিয়ট','বঙ্গদর্শন','তত্ত্ববোধিনী'],ans:2,exp:'বঙ্কিমচন্দ্র তাঁর সৃষ্টি "আনন্দমঠ" ও "বন্দেমাতরম" তাঁর নিজের সম্পাদিত "বঙ্গদর্শন"-এ সর্বপ্রথম প্রকাশ করেন।'},
+        {q:'ইউরোপীয় দর্শন, ইতিহাসের সঙ্গে বাঙালির পরিচয়ের মাধ্যম কোন পত্রিকা?',opts:['বামাবোধিনী','বঙ্গদর্শন','গ্রামবার্তা প্রকাশিকা','সমাচার দর্পণ'],ans:1,exp:'"বঙ্গদর্শন"-এ বঙ্কিমচন্দ্র দর্শন, ইতিহাস ও ইউরোপীয় রাজনৈতিক তত্ত্ব প্রকাশ করে বাঙালির জ্ঞানভাণ্ডার সমৃদ্ধ করেছিলেন।'},
+        {q:'"সোমপ্রকাশ" সাপ্তাহিক পত্রিকাটি কবে প্রথম প্রকাশিত হয়?',opts:['১৮১৮','১৮৫৩','১৮৫৮ সালের ১৫ নভেম্বর','১৮৭২'],ans:2,exp:'সিপাহি বিদ্রোহের পরের বছর ১৮৫৮ সালের ১৫ নভেম্বর দ্বারকানাথ বিদ্যাভূষণের সম্পাদনায় "সোমপ্রকাশ" প্রকাশিত হয়।'},
+        {q:'"সোমপ্রকাশ" প্রকাশের পিছনে কার গুরুত্বপূর্ণ ভূমিকা ছিল?',opts:['রামমোহন রায়','ঈশ্বরচন্দ্র বিদ্যাসাগর','দেবেন্দ্রনাথ ঠাকুর','স্বামী বিবেকানন্দ'],ans:1,exp:'দ্বারকানাথ বিদ্যাভূষণ সম্পাদক হলেও এই পত্রিকা প্রকাশের মূল প্রেরণা জুগিয়েছিলেন ঈশ্বরচন্দ্র বিদ্যাসাগর।'},
+        {q:'কোন পত্রিকায় সর্বপ্রথম রাজনৈতিক আলোচনার সূত্রপাত হয়?',opts:['সংবাদ প্রভাকর','হিন্দু প্যাট্রিয়ট','সোমপ্রকাশ','যুগান্তর'],ans:2,exp:'এর আগে পত্রিকাগুলিতে ধর্ম বা সমাজ নিয়ে আলোচনা হলেও "সোমপ্রকাশ"-এই সর্বপ্রথম সরাসরি রাজনৈতিক আলোচনা শুরু হয়।'},
+        {q:'আফগানিস্তানে সাম্রাজ্যবিস্তার নীতির সমালোচনা করায় ১৮৭৮ সালে কোন পত্রিকার প্রকাশনা বন্ধ হয়?',opts:['সোমপ্রকাশ','অমৃতবাজার পত্রিকা','হিন্দু প্যাট্রিয়ট','বঙ্গদর্শন'],ans:0,exp:'সরকারের সমালোচনা করায় ১৮৭৮ সালে "দেশীয় ভাষা সংবাদপত্র আইন" প্রয়োগ করে "সোমপ্রকাশ"-এর প্রকাশনা বন্ধ করে দেওয়া হয়।'},
+        {q:'১৮৮৬ সালে দ্বারকানাথ বিদ্যাভূষণের মৃত্যুর পর "সোমপ্রকাশ" পত্রিকার সম্পাদক কে হন?',opts:['উপেন্দ্রকুমার','সঞ্জীবচন্দ্র','হরিশচন্দ্র মুখোপাধ্যায়','উমেশচন্দ্র দত্ত'],ans:0,exp:'১৮৮৬ সালে দ্বারকানাথ বিদ্যাভূষণের প্রয়াণের পর তাঁর পুত্র উপেন্দ্রকুমার এই পত্রিকার সম্পাদনার দায়িত্ব নেন।'}
+    ]
+}];
+
+// ============================================================
+// LOGIN LOGIC
+// ============================================================
+const loginScreen = document.getElementById('screen-login');
+const loginUsername = document.getElementById('login-username');
+const loginPassword = document.getElementById('login-password');
+const loginBtn = document.getElementById('login-btn');
+const loginError = document.getElementById('login-error');
+
+function doLogin() {
+    const user = loginUsername.value.trim();
+    const pass = loginPassword.value.trim();
+    if (VALID_USERS[user] && VALID_USERS[user] === pass) {
+        loggedInUser = user;
+        loginError.classList.remove('show');
+        loginScreen.style.display = 'none';
+        document.getElementById('screen-start').style.display = 'block';
+        document.getElementById('logged-username').textContent = user;
+        document.getElementById('uname').value = user;
+        if (document.querySelectorAll('#set-grid .set-chip').length === 0) buildSetChips();
+    } else {
+        loginError.classList.add('show');
+        loginPassword.value = '';
+        loginPassword.focus();
+    }
+}
+loginBtn.addEventListener('click', doLogin);
+loginUsername.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+loginPassword.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+    loggedInUser = null;
+    document.getElementById('screen-start').style.display = 'none';
+    loginScreen.style.display = 'block';
+    loginUsername.value = '';
+    loginPassword.value = '';
+    loginError.classList.remove('show');
+});
+
+// ============================================================
+// QUIZ STATE
+// ============================================================
+const state = {
+    username: '',
+    setIndex: 0,
+    qIndex: 0,
+    score: 0,
+    wrong: 0,
+    selected: null,
+    answered: false,
+    startTime: null,
+    totalElapsed: 0,
+    timerInterval: null,
+    timeLeft: 30,
+    perQ: 30,
+    history: [],
+    quizStart: null
+};
+
+const screenStart = document.getElementById('screen-start');
+const screenQuiz = document.getElementById('screen-quiz');
+const screenResult = document.getElementById('screen-result');
+const setGrid = document.getElementById('set-grid');
+const unameInput = document.getElementById('uname');
+const unameHint = document.getElementById('uname-hint');
+const startBtn = document.getElementById('start-btn');
+
+function buildSetChips() {
+    setGrid.innerHTML = '';
+    QUIZ_SETS.forEach((s, idx) => {
+        const chip = document.createElement('div');
+        chip.className = 'set-chip' + (idx === 0 ? ' active' : '');
+        chip.innerHTML = `<span class="n">${s.title.replace('সেট ','')}</span>${s.subtitle}`;
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('#set-grid .set-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            state.setIndex = idx;
+        });
+        setGrid.appendChild(chip);
+    });
+}
+buildSetChips();
+
+unameInput.addEventListener('input', () => unameHint.textContent = '');
+
+startBtn.addEventListener('click', function() {
+    let name = unameInput.value.trim();
+    if (!name) {
+        unameHint.textContent = 'অনুগ্রহ করে নাম লেখো।';
+        unameInput.focus();
+        return;
+    }
+    state.username = name;
+    state.qIndex = 0;
+    state.score = 0;
+    state.wrong = 0;
+    state.totalElapsed = 0;
+    state.history = [];
+    beginQuiz();
+});
+
+function currentSet() { return QUIZ_SETS[state.setIndex]; }
+function currentQ() { return currentSet().questions[state.qIndex]; }
+
+function beginQuiz() {
+    screenStart.style.display = 'none';
+    screenResult.style.display = 'none';
+    screenQuiz.style.display = 'block';
+    document.getElementById('who-name').textContent = state.username;
+    document.getElementById('avatar-init').textContent = state.username.trim()[0].toUpperCase();
+    document.getElementById('who-set').textContent = currentSet().title + ' · ' + currentSet().subtitle;
+    state.quizStart = Date.now();
+    buildDots();
+    loadQuestion();
+}
+
+function buildDots() {
+    const wrap = document.getElementById('qdots');
+    wrap.innerHTML = '';
+    currentSet().questions.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'dot';
+        d.id = 'dot-' + i;
+        wrap.appendChild(d);
+    });
+}
+
+function updateDots() {
+    currentSet().questions.forEach((_, i) => {
+        const d = document.getElementById('dot-' + i);
+        if (!d) return;
+        d.className = 'dot';
+        if (i === state.qIndex) d.classList.add('current');
+        const rec = state.history[i];
+        if (rec) {
+            d.classList.add(rec.correct ? 'answered-correct' : 'answered-wrong');
+            if (i === state.qIndex) d.classList.add('current');
+        }
+    });
+}
+
+function loadQuestion() {
+    state.selected = null;
+    state.answered = false;
+    const q = currentQ();
+    const total = currentSet().questions.length;
+    document.getElementById('qnum-tag').textContent = 'প্রশ্ন ' + (state.qIndex + 1);
+    document.getElementById('qtext').textContent = q.q;
+    document.getElementById('progress-label').textContent = 'প্রশ্ন ' + (state.qIndex + 1) + ' / ' + total;
+    document.getElementById('score-label').textContent = 'স্কোর: ' + state.score;
+    document.getElementById('progress-fill').style.width = ((state.qIndex) / total * 100) + '%';
+    const optWrap = document.getElementById('options');
+    optWrap.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.opts.forEach((opt, i) => {
+        const div = document.createElement('div');
+        div.className = 'opt';
+        div.innerHTML = `<span class="letter">${letters[i]}</span><span>${opt}</span>`;
+        div.addEventListener('click', () => selectOption(i));
+        optWrap.appendChild(div);
+    });
+    document.getElementById('explain').classList.remove('show');
+    document.getElementById('explain').innerHTML = '';
+    document.getElementById('next-btn').disabled = true;
+    document.getElementById('next-label').textContent = (state.qIndex === total - 1) ? 'ফলাফল দেখো' : 'পরের প্রশ্ন';
+    updateDots();
+    startTimer();
+}
+
+function startTimer() {
+    clearInterval(state.timerInterval);
+    state.timeLeft = state.perQ;
+    state.startTime = Date.now();
+    updateTimerDisplay();
+    const timerBox = document.getElementById('timer-box');
+    timerBox.classList.remove('warn', 'pulse');
+    state.timerInterval = setInterval(() => {
+        state.timeLeft -= 1;
+        updateTimerDisplay();
+        if (state.timeLeft <= 10) timerBox.classList.add('warn');
+        if (state.timeLeft <= 5) timerBox.classList.add('pulse');
+        if (state.timeLeft <= 0) {
+            clearInterval(state.timerInterval);
+            if (!state.answered) timeUp();
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    const m = Math.floor(Math.max(state.timeLeft, 0) / 60).toString().padStart(2, '0');
+    const s = Math.max(state.timeLeft, 0) % 60;
+    document.getElementById('timer-text').textContent = m + ':' + s.toString().padStart(2, '0');
+}
+
+function timeUp() {
+    state.answered = true;
+    revealAnswer(-1);
+    state.history[state.qIndex] = { q: currentQ().q, selected: -1, correct: false, correctIdx: currentQ().ans };
+    state.wrong++;
+    document.getElementById('next-btn').disabled = false;
+    updateDots();
+}
+
+function selectOption(i) {
+    if (state.answered) return;
+    state.answered = true;
+    clearInterval(state.timerInterval);
+    state.selected = i;
+    const q = currentQ();
+    const correct = (i === q.ans);
+    if (correct) state.score++;
+    else state.wrong++;
+    state.history[state.qIndex] = { q: q.q, selected: i, correct, correctIdx: q.ans };
+    revealAnswer(i);
+    document.getElementById('score-label').textContent = 'স্কোর: ' + state.score;
+    document.getElementById('next-btn').disabled = false;
+    updateDots();
+}
+
+function revealAnswer(selectedIdx) {
+    const q = currentQ();
+    const opts = document.querySelectorAll('#options .opt');
+    opts.forEach((el, i) => {
+        el.classList.add('disabled');
+        if (i === q.ans) el.classList.add('correct');
+        if (selectedIdx === i && i !== q.ans) el.classList.add('wrong');
+        if (selectedIdx === i) el.classList.add('selected');
+    });
+    const exp = document.getElementById('explain');
+    const msg = selectedIdx === q.ans ? '✅ সঠিক!' : (selectedIdx === -1 ? '⏰ সময় শেষ!' : '❌ ভুল উত্তর।');
+    exp.innerHTML = `<b>${msg}</b> ${q.exp}`;
+    exp.classList.add('show');
+}
+
+document.getElementById('next-btn').addEventListener('click', () => {
+    const total = currentSet().questions.length;
+    if (state.qIndex < total - 1) {
+        state.qIndex++;
+        loadQuestion();
+    } else {
+        finishQuiz();
+    }
+});
+
+document.getElementById('quit-btn').addEventListener('click', () => {
+    clearInterval(state.timerInterval);
+    screenQuiz.style.display = 'none';
+    screenStart.style.display = 'block';
+});
+
+function finishQuiz() {
+    clearInterval(state.timerInterval);
+    state.totalElapsed = Math.round((Date.now() - state.quizStart) / 1000);
+    showResult();
+}
+
+function showResult() {
+    screenQuiz.style.display = 'none';
+    screenResult.style.display = 'block';
+    const total = currentSet().questions.length;
+    const pct = Math.round((state.score / total) * 100);
+    document.getElementById('result-greet').textContent = 'শুভেচ্ছা, ' + state.username;
+    document.getElementById('stat-correct').textContent = state.score;
+    document.getElementById('stat-wrong').textContent = state.wrong;
+    const totalSecs = state.totalElapsed;
+    const mm = Math.floor(totalSecs / 60);
+    const ss = totalSecs % 60;
+    document.getElementById('stat-time').textContent = mm > 0 ? mm + 'm ' + ss + 's' : ss + 's';
+    let title = 'অসাধারণ ফলাফল!';
+    if (pct >= 90) title = 'অসাধারণ! তুমি একজন বিশেষজ্ঞ 🏆';
+    else if (pct >= 70) title = 'দারুণ হয়েছে! 👏';
+    else if (pct >= 50) title = 'ভালো চেষ্টা! আরেকটু অনুশীলন করো';
+    else title = 'আবার চেষ্টা করো, তুমি পারবে!';
+    document.getElementById('result-title').textContent = title;
+    const circumference = 2 * Math.PI * 72;
+    const ring = document.getElementById('ring-fg');
+    ring.style.strokeDasharray = circumference;
+    ring.style.strokeDashoffset = circumference;
+    document.getElementById('ring-pct').textContent = '০%';
+    requestAnimationFrame(() => {
+        setTimeout(() => {
+            const offset = circumference - (pct / 100) * circumference;
+            ring.style.strokeDashoffset = offset;
+        }, 80);
+    });
+    let curr = 0;
+    const stepTime = Math.max(10, 900 / Math.max(pct, 1));
+    const counter = setInterval(() => {
+        curr++;
+        document.getElementById('ring-pct').textContent = curr + '%';
+        if (curr >= pct) clearInterval(counter);
+    }, stepTime);
+    const reviewWrap = document.getElementById('review-list');
+    reviewWrap.innerHTML = '';
+    state.history.forEach((h, i) => {
+        if (!h) return;
+        const q = currentSet().questions[i];
+        const item = document.createElement('div');
+        item.className = 'rev-item';
+        const letters = ['A', 'B', 'C', 'D'];
+        const yourAns = h.selected === -1 ? 'উত্তর দাওনি (সময় শেষ)' : letters[h.selected] + '. ' + q.opts[h.selected];
+        item.innerHTML = `
+            <div class="rq">${i+1}. ${q.q}</div>
+            <div class="ra ${h.correct ? 'ok' : 'bad'}">তোমার উত্তর: ${yourAns}</div>
+            ${!h.correct ? `<div class="ra correctline">সঠিক: ${letters[h.correctIdx]}. ${q.opts[h.correctIdx]}</div>` : ''}
+        `;
+        reviewWrap.appendChild(item);
+    });
+}
+
+document.getElementById('review-toggle').addEventListener('click', function() {
+    const list = document.getElementById('review-list');
+    list.classList.toggle('show');
+    this.textContent = list.classList.contains('show') ? 'উত্তর লুকাও ↑' : 'উত্তর বিস্তারিত দেখো ↓';
+});
+
+document.getElementById('retry-btn').addEventListener('click', () => {
+    state.qIndex = 0;
+    state.score = 0;
+    state.wrong = 0;
+    state.history = [];
+    screenResult.style.display = 'none';
+    screenQuiz.style.display = 'block';
+    beginQuiz();
+});
+
+document.getElementById('newset-btn').addEventListener('click', () => {
+    screenResult.style.display = 'none';
+    screenStart.style.display = 'block';
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
